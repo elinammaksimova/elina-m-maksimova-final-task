@@ -5,6 +5,3 @@ export function uniqueName(): string {
 export function uniqueEmail(): string {
     return `testuser${Date.now()}@example.com`;
 }
-
-// console.log(uniqueName());
-// console.log(uniqueEmail());

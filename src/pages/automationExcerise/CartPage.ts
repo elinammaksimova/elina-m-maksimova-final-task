@@ -26,5 +26,5 @@ export class CartPage extends BasePage {
 
         await expect(this.proceedToCheckoutButton).toBeEnabled();
         await this.proceedToCheckoutButton.click();
-    }
+    };
 }

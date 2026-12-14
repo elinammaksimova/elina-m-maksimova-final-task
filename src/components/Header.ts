@@ -1,6 +1,4 @@
 import {Locator, Page} from "@playwright/test";
-import {uniqueName} from "../utils/uniqueUserNameAndEmail";
-
 
 export class Header {
 
@@ -20,21 +18,21 @@ export class Header {
         this.logoutLink = this.page.getByRole('link', { name: "Logout" });
         this.deleteAccountLink = this.page.getByRole('link', { name: "Delete" });
         this.loggedInAsLabel = this.page.getByText('Logged in as ');
-    }
+    };
 
     async clickHomeLink(): Promise<void> {
         await this.homeLink.click();
-    }
+    };
 
     async clickProductLink(): Promise<void> {
         await this.productsLink.click();
-    }
+    };
 
     async clickCartLink(): Promise<void> {
         await this.cartLink.click();
-    }
+    };
 
     async clickSignupLoginLink(): Promise<void> {
         await this.signUpLoginLink.click();
-    }
+    };
 }

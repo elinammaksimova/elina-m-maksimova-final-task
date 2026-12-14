@@ -14,7 +14,7 @@ export class CheckoutPage extends BasePage {
 
         this.heading = page.getByRole('heading', { name: 'Address Details' });
         this.deliveryAddressHeadingLabel = page.getByRole('heading', { name: 'Your delivery address' });
-        this.deliveryAddressField = page.getByRole('list').filter({ has: this.deliveryAddressHeadingLabel})
+        this.deliveryAddressField = page.getByRole('list').filter({ has: this.deliveryAddressHeadingLabel});
         this.placeOrderButton = page.getByRole('link', { name: 'Place Order' });
     }
 
@@ -36,6 +36,5 @@ export class CheckoutPage extends BasePage {
         ]);
 
         await this.placeOrderButton.click();
-    }
-
+    };
 }

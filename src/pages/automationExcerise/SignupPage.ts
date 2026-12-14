@@ -1,5 +1,5 @@
-import {BasePage} from "./BasePage";
 import {Page, expect, Locator} from "@playwright/test";
+import {BasePage} from "./BasePage";
 import {newUserAccountInformation} from "../../utils/newUserDetails";
 
 export class SignupPage extends BasePage {
@@ -42,7 +42,7 @@ export class SignupPage extends BasePage {
         this.mobileNumberInputField = page.getByRole('textbox', { name: 'Mobile Number' });
 
         this.createAccountButton = page.getByRole('button', { name: 'Create Account' });
-    }
+    };
 
     async expectOpened():Promise<void> {
         await expect(this.page).toHaveURL('/signup');
@@ -66,6 +66,5 @@ export class SignupPage extends BasePage {
         await this.mobileNumberInputField.fill(newUserAccountInformation.details.mobileNumber);
 
         await this.createAccountButton.click();
-    }
-
+    };
 }

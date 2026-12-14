@@ -6,5 +6,5 @@ export class BasePage {
 
     constructor(readonly page: Page) {
         this.header = new Header(page);
-    }
+    };
 }

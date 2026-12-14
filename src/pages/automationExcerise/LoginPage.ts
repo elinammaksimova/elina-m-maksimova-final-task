@@ -21,7 +21,7 @@ export class LoginPage extends BasePage {
         this.nameInputField = page.getByRole('textbox', { name: 'Name' });
         this.newUserEmailInputField = page.getByTestId('signup-email');
         this.signupButton = page.getByRole('button', { name: 'Signup' });
-    }
+    };
 
     async expectOpened():Promise<void> {
         await expect(this.page).toHaveURL('/login');
@@ -34,5 +34,5 @@ export class LoginPage extends BasePage {
         await this.newUserEmailInputField.fill(email);
 
         await this.signupButton.click();
-    }
+    };
 }

@@ -28,7 +28,7 @@ export class PaymentPage extends BasePage {
 
         this.orderPlacedLabel = page.getByRole('heading', { name: 'Order Placed!'});
         this.orderIDLabel = page.getByText('Order ID');
-    }
+    };
 
     async expectOpened():Promise<void> {
         await expect(this.page).toHaveURL('/payment');
@@ -44,11 +44,11 @@ export class PaymentPage extends BasePage {
         await this.expiryYearInputField.fill(cardDetails.details.expirationYear);
 
         await this.payAndConfirmOrderButton.click();
-    }
+    };
 
     async verifyOrderPlaced():Promise<void> {
         await expect(this.orderPlacedLabel).toBeVisible();
         await expect(this.page).toHaveURL(/\/payment_done\//);
         await expect(this.orderIDLabel).toBeVisible();
-    }
+    };
 }
