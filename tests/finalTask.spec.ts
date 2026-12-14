@@ -25,20 +25,66 @@ test.describe('A new user can register, add a product to the cart, and complete 
         const name = uniqueName();
         const email = uniqueEmail();
 
-        await homePage.expectOpened();
-        await homePage.openSignupLogin();
-        await loginPage.startNewUserSignup(name, email);
-        await signupPage.fillInformationAndSubmit();
-        await accountCreatedPage.verifyAccountCreatedAndContinue();
-        await homePage.expectLoggedIn(name);
-        await homePage.openProducts();
-        await productsPage.addItemToCart(0);
-        await productsPage.viewCartFromModal();
-        await cartPage.verifyCartAndProceed();
-        await checkoutPage.verifyAddressAndPlaceOrder();
-        await paymentPage.fillPaymentInformationAndConfirmOrder();
+        await test.step('Navigate to home page.', async () => {
+            await homePage.expectOpened();
+        });
 
-        await paymentPage.verifyOrderPlaced();
+        await test.step('Click "Signup / Login" in the navigation', async () => {
+            await homePage.openSignupLogin();
+        });
+
+        await test.step('In the New User Signup form, enter a unique name and email, then click Signup', async () => {
+            await loginPage.startNewUserSignup(name, email);
+        });
+
+        await test.step('Fill in the account creation form (title, name, email, password, date of birth, address fields, country, mobile number) and click Create Account', async () => {
+            await signupPage.fillInformationAndSubmit();
+        });
+
+        await test.step('Verify the "Account Created!" confirmation page is shown, then click Continue', async () => {
+            await accountCreatedPage.verifyAccountCreatedAndContinue();
+        });
+
+        await test.step(`Confirm the navbar shows 'Logged in as ${name}'`, async () => {
+            await homePage.expectLoggedIn(name);
+        });
+
+        await test.step('Navigate to the Products page', async () => {
+            await homePage.openProducts();
+        });
+
+        await test.step('Hover over the first product card and click Add to cart', async () => {
+            await productsPage.addItemToCart(0);
+        });
+
+        await test.step('In the modal, click View Cart', async () => {
+            await productsPage.viewCartFromModal();
+        });
+
+        await test.step('On the cart page, click Proceed To Checkout', async () => {
+            await cartPage.verifyCartAndProceed();
+        });
+
+        await test.step('On the checkout page, verify the delivery address matches the address entered during registration, then click Place Order', async () => {
+            await checkoutPage.verifyAddressAndPlaceOrder();
+        });
+
+        await test.step('Fill in card details (name, number, CVC, expiry) and click Pay and Confirm Order', async () => {
+            await paymentPage.fillPaymentInformationAndConfirmOrder();
+        });
+
+        await test.step('"Order Placed!" confirmation message is displayed', async () => {
+            await paymentPage.expectOrderPlaced();
+        });
+
+        await test.step('URL contains /payment_done/', async () => {
+            await paymentPage.expectCorrectURL();
+        });
+
+        await test.step('The order ID is visible on the confirmation page', async () => {
+            await paymentPage.expectOrderIDLabel();
+        });
+
     });
 });
 
@@ -47,32 +93,70 @@ test.describe('Searching for a product keyword filters the product list to match
                                                                                            productsPage
                                                                                        }) => {
         const searchQuery = 'dress';
+        await test.step('Navigate to the Products page', async () => {
+            await productsPage.open();
+            await productsPage.expectOpened();
+        });
 
-        await productsPage.open();
-        await productsPage.expectOpened();
-        await productsPage.searchQuery(searchQuery);
+        await test.step(`Enter "${searchQuery}" in the search input field`, async () => {
+            await productsPage.searchQuery(searchQuery);
+        });
 
-        await productsPage.expectSearchToShowCorrectItems(searchQuery);
+        await test.step('Click the Submit (search) button', async () => {
+            await productsPage.submitSearch();
+        });
+
+        await test.step('The heading "Searched Products" is displayed', async () => {
+            await productsPage.expectHeadingPresent(searchQuery);
+        });
+
+        await test.step(`All visible product cards contain the word "${searchQuery}" (case-insensitive) in their name`, async () => {
+            await productsPage.expectProductsContainSearchQuery(searchQuery);
+        });
+
+        await test.step('At least one product result is shown', async () => {
+            await productsPage.expectAtLeastOneProduct();
+        });
     });
 });
 
 test.describe('Adding two different products to the cart results in both items appearing in the cart with correct individual quantities.', () => {
     test('TC-SHOP-003 — Cart: adding multiple products updates the item count', async ({
-                                                                                           productsPage, cartPage
+                                                                                           productsPage,
+                                                                                           cartPage
                                                                                        }) => {
-        await productsPage.open();
-        await productsPage.expectOpened();
+        await test.step('Navigate to the Products page', async () => {
+            await productsPage.open();
+            await productsPage.expectOpened();
+        });
 
-        const firstProduct = await productsPage.addItemToCart(0);
-        await productsPage.continueShoppingFromModal();
-        const secondProduct = await productsPage.addItemToCart(1);
-        await productsPage.viewCartFromModal();
+        const firstProduct = await test.step('Hover over the first product and click Add to cart; in the modal click Continue Shopping', async () => {
+            const product = await productsPage.addItemToCart(0);
+            await productsPage.continueShoppingFromModal();
+            return product;
+        });
+
+        const secondProduct = await test.step('Hover over the second product and click Add to cart; in the modal click', async () => {
+            return await productsPage.addItemToCart(1);
+        });
+
+        await test.step('View Cart', async () => {
+            await productsPage.viewCartFromModal();
+            await cartPage.expectOpened();
+        });
 
         const addedProducts = [firstProduct, secondProduct];
 
-        await cartPage.expectOpened();
-        await cartPage.expectRowsInProductTable(addedProducts.length);
-        await cartPage.expectCorrectProductInformation(addedProducts);
-        await cartPage.expectCorrectCartSum(addedProducts);
+        await test.step('The cart page shows exactly 2 rows in the product table', async () => {
+            await cartPage.expectRowsInProductTable(addedProducts.length);
+        });
+
+        await test.step('Each row displays the correct product name, unit price, quantity (1), and line total', async () => {
+            await cartPage.expectCorrectProductInformation(addedProducts);
+        });
+
+        await test.step('The overall cart total equals the sum of both product prices', async () => {
+            await cartPage.expectCorrectCartSum(addedProducts);
+        });
     });
 });

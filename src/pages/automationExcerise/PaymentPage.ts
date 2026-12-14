@@ -46,9 +46,15 @@ export class PaymentPage extends BasePage {
         await this.payAndConfirmOrderButton.click();
     };
 
-    async verifyOrderPlaced():Promise<void> {
+    async expectOrderPlaced():Promise<void> {
         await expect(this.orderPlacedLabel).toBeVisible();
+    };
+
+    async expectCorrectURL():Promise<void> {
         await expect(this.page).toHaveURL(/\/payment_done\//);
+    };
+
+    async expectOrderIDLabel():Promise<void> {
         await expect(this.orderIDLabel).toBeVisible();
     };
 }

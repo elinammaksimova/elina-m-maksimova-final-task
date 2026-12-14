@@ -62,18 +62,25 @@ export class ProductsPage extends BasePage {
 
     async searchQuery(item: string):Promise<void> {
         await this.searchBar.fill(item);
+    }
+
+    async submitSearch(): Promise<void> {
         await this.searchButton.click();
     }
 
-    async expectSearchToShowCorrectItems(item: string):Promise<void> {
+    async expectHeadingPresent(item: string):Promise<void> {
         await expect(this.page).toHaveURL(`/products?search=${encodeURIComponent(item)}`);
         await expect(this.searchedProductsHeader).toBeVisible();
+    }
 
-        await expect(this.productNames.first()).toBeVisible();
-
+    async expectProductsContainSearchQuery(item: string):Promise<void> {
         for (const name of await this.productNames.all()) {
             await expect.soft(name, `Product card should contain "${item}" in their name.`).toContainText(item, { ignoreCase: true });
         }
+    }
+
+    async expectAtLeastOneProduct():Promise<void> {
+        await expect(this.productNames.first()).toBeVisible();
     }
 
     async continueShoppingFromModal():Promise<void> {

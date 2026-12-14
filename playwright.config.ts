@@ -13,6 +13,8 @@ export default defineConfig({
         testIdAttribute: 'data-qa',
 
         screenshot: 'on',
+
+        viewport: { width: 1920, height: 1080 },
     },
 
     reporter: "html",
