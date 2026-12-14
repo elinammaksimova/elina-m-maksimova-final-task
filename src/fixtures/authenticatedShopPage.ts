@@ -7,6 +7,7 @@ import {ProductsPage} from "../pages/automationExcerise/ProductsPage";
 import {CartPage} from "../pages/automationExcerise/CartPage";
 import {CheckoutPage} from "../pages/automationExcerise/CheckoutPage";
 import {PaymentPage} from "../pages/automationExcerise/PaymentPage";
+import {ProductDetailsPage} from "../pages/automationExcerise/ProductDetailsPage";
 
 type PageObjects = {
     homePage: HomePage,
@@ -17,6 +18,7 @@ type PageObjects = {
     cartPage: CartPage,
     checkoutPage: CheckoutPage,
     paymentPage: PaymentPage,
+    productDetailsPage: ProductDetailsPage,
 }
 
 export const test = base.extend<PageObjects>({
@@ -51,4 +53,8 @@ export const test = base.extend<PageObjects>({
     paymentPage: async({ page }, use) => {
         await use(new PaymentPage(page))
     },
+
+    productDetailsPage: async({ page }, use) => {
+        await use(new ProductDetailsPage(page))
+    }
 });

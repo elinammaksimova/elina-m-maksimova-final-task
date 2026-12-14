@@ -20,16 +20,8 @@ export class Header {
         this.loggedInAsLabel = this.page.getByText('Logged in as ');
     };
 
-    async clickHomeLink(): Promise<void> {
-        await this.homeLink.click();
-    };
-
     async clickProductLink(): Promise<void> {
         await this.productsLink.click();
-    };
-
-    async clickCartLink(): Promise<void> {
-        await this.cartLink.click();
     };
 
     async clickSignupLoginLink(): Promise<void> {

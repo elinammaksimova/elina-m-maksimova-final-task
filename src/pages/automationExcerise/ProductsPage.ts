@@ -7,8 +7,8 @@ export class ProductsPage extends BasePage {
 
     readonly heading: Locator;
     readonly productCards: Locator;
-    readonly productNames: Locator;
-    readonly productPrices: Locator;
+    readonly productNameLabels: Locator;
+    readonly productPriceLabels: Locator;
     readonly productHoverAddToCartButtons: Locator;
     readonly addedLabel: Locator;
     readonly continueShoppingButton: Locator;
@@ -16,14 +16,15 @@ export class ProductsPage extends BasePage {
     readonly searchBar: Locator;
     readonly searchButton: Locator;
     readonly searchedProductsHeader: Locator;
+    readonly viewProductLink: Locator;
 
     constructor(page: Page) {
         super(page);
 
         this.heading = page.getByRole('heading', { name: 'All Products' });
         this.productCards = page.locator('.features_items .product-image-wrapper');
-        this.productNames = this.productCards.locator('.productinfo p');
-        this.productPrices = this.productCards.locator('.productinfo h2');
+        this.productNameLabels = this.productCards.locator('.productinfo p');
+        this.productPriceLabels = this.productCards.locator('.productinfo h2');
         this.productHoverAddToCartButtons = this.productCards.locator('.product-overlay .add-to-cart');
         this.addedLabel = page.getByRole('heading', { name: 'Added!' });
         this.continueShoppingButton = page.locator('#cartModal').getByRole('button', { name: 'Continue Shopping' });
@@ -31,6 +32,8 @@ export class ProductsPage extends BasePage {
         this.searchBar = page.getByRole('textbox', { name: 'Search Product' });
         this.searchButton = page.locator('#submit_search');
         this.searchedProductsHeader = page.getByRole('heading', { name: 'Searched Products' });
+        this.viewProductLink = this.productCards.getByRole('link', { name: 'View Product' });
+
     };
 
     async open(): Promise<void> {
@@ -44,8 +47,8 @@ export class ProductsPage extends BasePage {
 
     async addItemToCart(index: number): Promise<Product> {
         const product: Product = {
-            name: (await this.productNames.nth(index).innerText()).trim(),
-            price: parsePrice(await this.productPrices.nth(index).innerText()),
+            name: (await this.productNameLabels.nth(index).innerText()).trim(),
+            price: parsePrice(await this.productPriceLabels.nth(index).innerText()),
         };
 
         await this.productCards.nth(index).hover();
@@ -74,13 +77,13 @@ export class ProductsPage extends BasePage {
     }
 
     async expectProductsContainSearchQuery(item: string):Promise<void> {
-        for (const name of await this.productNames.all()) {
+        for (const name of await this.productNameLabels.all()) {
             await expect.soft(name, `Product card should contain "${item}" in their name.`).toContainText(item, { ignoreCase: true });
         }
     }
 
     async expectAtLeastOneProduct():Promise<void> {
-        await expect(this.productNames.first()).toBeVisible();
+        await expect(this.productNameLabels.first()).toBeVisible();
     }
 
     async continueShoppingFromModal():Promise<void> {
@@ -88,4 +91,9 @@ export class ProductsPage extends BasePage {
         await this.continueShoppingButton.click();
         await expect(this.addedLabel).toBeHidden();
     }
+
+    async openProductDetails(index: number): Promise<void> {
+        await this.viewProductLink.nth(index).click();
+        await expect(this.page).toHaveURL(/\/product_details\/\d+/);
+    };
 }

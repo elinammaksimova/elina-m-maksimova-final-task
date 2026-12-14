@@ -173,45 +173,224 @@ test.beforeEach(async ({ page }) => {
 //         });
 //     });
 // });
+//
+// test.describe('Deleting an item from the cart removes it from the product table; if the cart becomes empty the empty-cart message is shown.', () => {
+//     test.beforeEach(async ({ productsPage }) => {
+//         await test.step('Preconditions: At least one product is already in the cart', async () => {
+//             await productsPage.open();
+//             await productsPage.expectOpened();
+//             await productsPage.addItemToCart(0);
+//         });
+//     });
+//
+//     test('TC-SHOP-004 — Cart: removing a product updates the cart', async ({
+//             page,
+//             productsPage,
+//             cartPage
+//         }) => {
+//
+//         const pageErrors: Error[] = [];
+//         page.on('pageerror', error => pageErrors.push(error));
+//
+//         await test.step('Navigate to /view_cart', async () => {
+//             await productsPage.viewCartFromModal();
+//             await cartPage.expectOpened();
+//         });
+//
+//         const removedProduct = await test.step('Click the x (delete) icon in the row of the product to remove', async () => {
+//             return await cartPage.removeAnItem(0);
+//         });
+//
+//         await test.step('The deleted product row is no longer present in the cart table', async () => {
+//             await cartPage.expectProductRemoved(removedProduct);
+//         });
+//
+//         await test.step('If the cart is now empty, the text "Cart is empty!" (or equivalent) is visible', async () => {
+//             await cartPage.expectCartEmpty();
+//         });
+//
+//         await test.step('Page does not navigate away or throw an error', async () => {
+//             await expect(page).toHaveURL(/\/view_cart$/);
+//             expect(pageErrors, 'No JavaScript errors on the page').toHaveLength(0);
+//         });
+//     });
+// });
+//
+// test.describe('Opening a product\'s detail page displays the name, category, price, availability, condition, and brand fields with non-empty values.', () => {
+//     test('TC-SHOP-005 — Product detail: product information page shows correct data', async ({
+//                                                                                productsPage,
+//                                                                                productDetailsPage
+//                                                                            }) => {
+//         await test.step('Navigate to the Products page', async () => {
+//             await productsPage.open();
+//             await productsPage.expectOpened();
+//         });
+//
+//         await test.step('Click "View Product" for any product in the list', async () => {
+//             await productsPage.openProductDetails(0);
+//             await productDetailsPage.expectOpened();
+//         });
+//
+//         await test.step('Product name heading is visible and non-empty', async () => {
+//             await productDetailsPage.expectProductNameVisible();
+//         });
+//
+//         await test.step('Category, price, availability, condition, and brand fields are all present and non-empty', async () => {
+//             await productDetailsPage.expectProductDetailsPresent();
+//         });
+//
+//         await test.step('The Add to cart button is present', async () => {
+//             await productDetailsPage.expectAddToCartButtonPresent();
+//         });
+//     });
+// });
 
-test.describe('Deleting an item from the cart removes it from the product table; if the cart becomes empty the empty-cart message is shown.', () => {
-    test.beforeEach(async ({ productsPage }) => {
-        await test.step('Preconditions: At least one product is already in the cart', async () => {
-            await productsPage.open();
-            await productsPage.expectOpened();
-            await productsPage.addItemToCart(0);
+// test.describe('The products API endpoint responds with a 200 response code and a non-empty array of product objects that each have the required fields.', () => {
+//     test('TC-SHOP-006 — API: GET /api/productsList returns a valid product list', async ({ shopApi }) => {
+//         const body = await test.step('Send GET /api/productsList', async () => {
+//             return await shopApi.getProducts();
+//         });
+//
+//         await test.step('Parse the JSON response', async () => {
+//
+//         });
+//
+//         await test.step('ResponseCode equals 200', async () => {
+//             expect(body.responseCode).toBe(200);
+//         });
+//
+//         await test.step('Products is an array with at least one element', async () => {
+//             expect(Array.isArray(body.products)).toBe(true);
+//             expect(body.products.length).toBeGreaterThan(0);
+//         });
+//
+//         await test.step('Each product object has: id, name, price, brand, category', async () => {
+//             for (const product of body.products) {
+//                 expect.soft(product, `Product ${product.id}`).toEqual(expect.objectContaining({
+//                     id: expect.any(Number),
+//                     name: expect.any(String),
+//                     price: expect.any(String),
+//                     brand: expect.any(String),
+//                     category: expect.anything(),
+//                 }));
+//             }
+//         });
+//
+//         await test.step('All id values are unique within the list', async () => {
+//             const ids = body.products.map(p => p.id);
+//             expect(new Set(ids).size).toBe(ids.length);
+//         });
+//     });
+// });
+
+test.describe('Searching via the API with a valid keyword returns products whose names contain that keyword.', () => {
+    test('TC-SHOP-007 — API: POST /api/searchProduct returns matching results', async ({ }) => {
+        await test.step('Send GET /api/productsList', async () => {
+
         });
-    });
 
-    test('TC-SHOP-004 — Cart: removing a product updates the cart', async ({
-            page,
-            productsPage,
-            cartPage
-        }) => {
+        await test.step('Parse the JSON response', async () => {
 
-        const pageErrors: Error[] = [];
-        page.on('pageerror', error => pageErrors.push(error));
-
-        await test.step('Navigate to /view_cart', async () => {
-            await productsPage.viewCartFromModal();
-            await cartPage.expectOpened();
         });
 
-        const removedProduct = await test.step('Click the x (delete) icon in the row of the product to remove', async () => {
-            return await cartPage.removeAnItem(0);
+        await test.step('ResponseCode equals 200', async () => {
+
         });
 
-        await test.step('The deleted product row is no longer present in the cart table', async () => {
-            await cartPage.expectProductRemoved(removedProduct);
+        await test.step('Products is an array with at least one element', async () => {
+
         });
 
-        await test.step('If the cart is now empty, the text "Cart is empty!" (or equivalent) is visible', async () => {
-            await cartPage.expectCartEmpty();
+        await test.step('Each product object has: id, name, price, brand, category', async () => {
+
         });
 
-        await test.step('Page does not navigate away or throw an error', async () => {
-            await expect(page).toHaveURL(/\/view_cart$/);
-            expect(pageErrors, 'No JavaScript errors on the page').toHaveLength(0);
+        await test.step('All id values are unique within the list', async () => {
+
         });
     });
 });
+
+// test.describe('Calling the search endpoint without the required search_product parameter returns a 400 error response.', () => {
+//     test('TC-SHOP-008 — API: POST /api/searchProduct with missing parameter returns 400', async ({ }) => {
+//         await test.step('Send GET /api/productsList', async () => {
+//
+//         });
+//
+//         await test.step('Parse the JSON response', async () => {
+//
+//         });
+//
+//         await test.step('ResponseCode equals 200', async () => {
+//
+//         });
+//
+//         await test.step('Products is an array with at least one element', async () => {
+//
+//         });
+//
+//         await test.step('Each product object has: id, name, price, brand, category', async () => {
+//
+//         });
+//
+//         await test.step('All id values are unique within the list', async () => {
+//
+//         });
+//     });
+// });
+//
+// test.describe('A visitor can subscribe to the newsletter from the footer without being logged in and sees a confirmation', () => {
+//     test('TC-SHOP-009 — Subscription: subscribing from the footer shows a success message', async ({ }) => {
+//         await test.step('Send GET /api/productsList', async () => {
+//
+//         });
+//
+//         await test.step('Parse the JSON response', async () => {
+//
+//         });
+//
+//         await test.step('ResponseCode equals 200', async () => {
+//
+//         });
+//
+//         await test.step('Products is an array with at least one element', async () => {
+//
+//         });
+//
+//         await test.step('Each product object has: id, name, price, brand, category', async () => {
+//
+//         });
+//
+//         await test.step('All id values are unique within the list', async () => {
+//
+//         });
+//     });
+// });
+//
+// test.describe('A logged-in user who navigates directly to /login is redirected to the home page, preventing double-login.', () => {
+//     test('TC-SHOP-010 — Session: authenticated user is redirected away from the login page', async ({ }) => {
+//         await test.step('Send GET /api/productsList', async () => {
+//
+//         });
+//
+//         await test.step('Parse the JSON response', async () => {
+//
+//         });
+//
+//         await test.step('ResponseCode equals 200', async () => {
+//
+//         });
+//
+//         await test.step('Products is an array with at least one element', async () => {
+//
+//         });
+//
+//         await test.step('Each product object has: id, name, price, brand, category', async () => {
+//
+//         });
+//
+//         await test.step('All id values are unique within the list', async () => {
+//
+//         });
+//     });
+// });

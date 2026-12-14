@@ -9,9 +9,9 @@ export class CartPage extends BasePage {
     readonly cartIsEmptyLabel: Locator;
     readonly proceedToCheckoutButton: Locator;
     readonly cartRows: Locator;
-    readonly productNames: Locator;
+    readonly productNameLabels: Locator;
     readonly productCards: Locator;
-    readonly productPrices: Locator;
+    readonly productPriceLabels: Locator;
     readonly productQuantities: Locator;
     readonly productTotals: Locator;
     readonly deleteButton: Locator;
@@ -23,9 +23,9 @@ export class CartPage extends BasePage {
         this.cartIsEmptyLabel = page.getByText('Cart is empty!');
         this.proceedToCheckoutButton = page.getByText('Proceed To Checkout');
         this.cartRows = page.getByRole('table').getByRole('row').filter({ has: page.getByRole('img', { name: 'Product Image' }) });
-        this.productNames = this.cartRows.getByRole('heading', { level: 4 });
+        this.productNameLabels = this.cartRows.getByRole('heading', { level: 4 });
         this.productCards = page.locator('.features_items .product-image-wrapper');
-        this.productPrices = this.cartRows.locator('.cart_price p');
+        this.productPriceLabels = this.cartRows.locator('.cart_price p');
         this.productQuantities = this.cartRows.getByRole('button');
         this.productTotals = this.cartRows.locator('.cart_total_price');
         this.deleteButton = page.locator('.cart_quantity_delete')
@@ -49,8 +49,8 @@ export class CartPage extends BasePage {
     };
 
     async expectCorrectProductInformation(products: Product[]): Promise<void> {
-        await expect(this.productNames).toHaveText(products.map(p => p.name));
-        await expect(this.productPrices).toHaveText(products.map(p => `Rs. ${p.price}`));
+        await expect(this.productNameLabels).toHaveText(products.map(p => p.name));
+        await expect(this.productPriceLabels).toHaveText(products.map(p => `Rs. ${p.price}`));
         await expect(this.productQuantities).toHaveText(products.map(() => '1'));
         await expect(this.productTotals).toHaveText(products.map(p => `Rs. ${p.price}`));
     };
@@ -63,7 +63,7 @@ export class CartPage extends BasePage {
     };
 
     async removeAnItem(index: number):Promise<string> {
-        const name = (await this.productNames.nth(index).innerText()).trim();
+        const name = (await this.productNameLabels.nth(index).innerText()).trim();
         await this.deleteButton.nth(index).click();
         return name;
     }
@@ -76,6 +76,6 @@ export class CartPage extends BasePage {
     }
 
     async expectProductRemoved(name: string): Promise<void> {
-        await expect(this.productNames.filter({ hasText: name })).toHaveCount(0);
+        await expect(this.productNameLabels.filter({ hasText: name })).toHaveCount(0);
     };
 }
