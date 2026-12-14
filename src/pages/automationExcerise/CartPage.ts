@@ -14,6 +14,7 @@ export class CartPage extends BasePage {
     readonly productPrices: Locator;
     readonly productQuantities: Locator;
     readonly productTotals: Locator;
+    readonly deleteButton: Locator;
 
     constructor(page: Page) {
         super(page);
@@ -27,6 +28,7 @@ export class CartPage extends BasePage {
         this.productPrices = this.cartRows.locator('.cart_price p');
         this.productQuantities = this.cartRows.getByRole('button');
         this.productTotals = this.cartRows.locator('.cart_total_price');
+        this.deleteButton = page.locator('.cart_quantity_delete')
     }
 
     async expectOpened():Promise<void> {
@@ -58,5 +60,22 @@ export class CartPage extends BasePage {
         const lineTotals = await this.productTotals.allInnerTexts();
         const actualSum = lineTotals.reduce((sum, t) => sum + parsePrice(t), 0);
         expect(actualSum).toBe(expectedSum);
+    };
+
+    async removeAnItem(index: number):Promise<string> {
+        const name = (await this.productNames.nth(index).innerText()).trim();
+        await this.deleteButton.nth(index).click();
+        return name;
+    }
+
+    async expectCartEmpty():Promise<void> {
+        if (await this.cartRows.count() === 0) {
+            await expect(this.cartIsEmptyLabel).toBeVisible();
+            await expect(this.cartIsEmptyLabel).toContainText('Cart is empty!');
+        }
+    }
+
+    async expectProductRemoved(name: string): Promise<void> {
+        await expect(this.productNames.filter({ hasText: name })).toHaveCount(0);
     };
 }
