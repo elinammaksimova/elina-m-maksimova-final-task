@@ -10,7 +10,7 @@ export class AccountCreatedPage extends BasePage {
     constructor(page: Page) {
         super(page);
 
-        this.heading = page.getByRole('heading', { name: 'Account Created!' });
+        this.heading = page.getByRole('heading', {name: 'Account Created!'});
         this.confirmationText = page.getByText('Congratulations!');
         this.continueButton = page.getByTestId('continue-button');
     };

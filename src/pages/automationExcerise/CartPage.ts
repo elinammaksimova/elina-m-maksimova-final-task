@@ -1,11 +1,19 @@
 import {Page, expect, Locator} from "@playwright/test";
 import {BasePage} from "./BasePage";
+import {Product} from "../../utils/product";
+import {parsePrice} from "../../utils/product";
 
 export class CartPage extends BasePage {
 
     readonly shoppingCartLabel: Locator;
     readonly cartIsEmptyLabel: Locator;
     readonly proceedToCheckoutButton: Locator;
+    readonly cartRows: Locator;
+    readonly productNames: Locator;
+    readonly productCards: Locator;
+    readonly productPrices: Locator;
+    readonly productQuantities: Locator;
+    readonly productTotals: Locator;
 
     constructor(page: Page) {
         super(page);
@@ -13,6 +21,12 @@ export class CartPage extends BasePage {
         this.shoppingCartLabel = page.getByText('Shopping Cart');
         this.cartIsEmptyLabel = page.getByText('Cart is empty!');
         this.proceedToCheckoutButton = page.getByText('Proceed To Checkout');
+        this.cartRows = page.getByRole('table').getByRole('row').filter({ has: page.getByRole('img', { name: 'Product Image' }) });
+        this.productNames = this.cartRows.getByRole('heading', { level: 4 });
+        this.productCards = page.locator('.features_items .product-image-wrapper');
+        this.productPrices = this.cartRows.locator('.cart_price p');
+        this.productQuantities = this.cartRows.getByRole('button');
+        this.productTotals = this.cartRows.locator('.cart_total_price');
     }
 
     async expectOpened():Promise<void> {
@@ -26,5 +40,23 @@ export class CartPage extends BasePage {
 
         await expect(this.proceedToCheckoutButton).toBeEnabled();
         await this.proceedToCheckoutButton.click();
+    };
+
+    async expectRowsInProductTable(count: number): Promise<void> {
+        await expect(this.cartRows).toHaveCount(count);
+    };
+
+    async expectCorrectProductInformation(products: Product[]): Promise<void> {
+        await expect(this.productNames).toHaveText(products.map(p => p.name));
+        await expect(this.productPrices).toHaveText(products.map(p => `Rs. ${p.price}`));
+        await expect(this.productQuantities).toHaveText(products.map(() => '1'));
+        await expect(this.productTotals).toHaveText(products.map(p => `Rs. ${p.price}`));
+    };
+
+    async expectCorrectCartSum(products: Product[]): Promise<void> {
+        const expectedSum = products.reduce((sum, p) => sum + p.price, 0);
+        const lineTotals = await this.productTotals.allInnerTexts();
+        const actualSum = lineTotals.reduce((sum, t) => sum + parsePrice(t), 0);
+        expect(actualSum).toBe(expectedSum);
     };
 }
