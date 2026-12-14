@@ -247,12 +247,8 @@ test.beforeEach(async ({ page }) => {
 
 // test.describe('The products API endpoint responds with a 200 response code and a non-empty array of product objects that each have the required fields.', () => {
 //     test('TC-SHOP-006 — API: GET /api/productsList returns a valid product list', async ({ shopApi }) => {
-//         const body = await test.step('Send GET /api/productsList', async () => {
+//         const body = await test.step('Send GET /api/productsList and parse the JSON response', async () => {
 //             return await shopApi.getProducts();
-//         });
-//
-//         await test.step('Parse the JSON response', async () => {
-//
 //         });
 //
 //         await test.step('ResponseCode equals 200', async () => {
