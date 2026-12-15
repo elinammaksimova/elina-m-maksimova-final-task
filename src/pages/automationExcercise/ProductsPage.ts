@@ -83,9 +83,14 @@ export class ProductsPage extends BasePage {
     }
 
     async expectProductsContainSearchQuery(item: string): Promise<void> {
-        for (const name of await this.productNameLabels.all()) {
-            await expect.soft(name, `Product card should contain "${item}" in their name.`).toContainText(item, {ignoreCase: true});
+        await expect(this.productNameLabels.first()).toBeVisible();
+
+        const names = await this.productNameLabels.allInnerTexts();
+        for (const name of names) {
+            expect.soft(name, `Product card should contain "${item}" in their name.`)
+                .toMatch(new RegExp(item, 'i'));
         }
+
     }
 
     async expectAtLeastOneProduct(): Promise<void> {
