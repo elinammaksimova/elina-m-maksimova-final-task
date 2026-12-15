@@ -1,4 +1,4 @@
-import {Page, expect, Locator} from "@playwright/test";
+import {expect, Locator, Page} from "@playwright/test";
 import {BasePage} from "./BasePage";
 
 export class LoginPage extends BasePage {
@@ -15,16 +15,16 @@ export class LoginPage extends BasePage {
     constructor(page: Page) {
         super(page);
 
-        this.loginLabel = page.getByRole('heading', { name: 'Login to your account' });
+        this.loginLabel = page.getByRole('heading', {name: 'Login to your account'});
         this.currentUserEmailInputField = page.getByTestId('login-email');
-        this.passwordInputField = page.getByRole('textbox', { name: 'Password' });
-        this.loginButton = page.getByRole('button', { name: 'Login' });
-        this.nameInputField = page.getByRole('textbox', { name: 'Name' });
+        this.passwordInputField = page.getByRole('textbox', {name: 'Password'});
+        this.loginButton = page.getByRole('button', {name: 'Login'});
+        this.nameInputField = page.getByRole('textbox', {name: 'Name'});
         this.newUserEmailInputField = page.getByTestId('signup-email');
-        this.signupButton = page.getByRole('button', { name: 'Signup' });
+        this.signupButton = page.getByRole('button', {name: 'Signup'});
     };
 
-    async expectOpened():Promise<void> {
+    async expectOpened(): Promise<void> {
         await expect(this.page).toHaveURL('/login');
         await expect(this.loginLabel).toBeVisible();
     };

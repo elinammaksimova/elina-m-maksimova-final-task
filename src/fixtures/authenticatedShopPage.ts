@@ -1,7 +1,7 @@
-import { Page } from '@playwright/test';
-import { test as base, expect } from './pages.fixture';
-import { ShopUser } from '../utils/shopApiClient';
-import { createTestUser } from '../utils/newUserDetails';
+import {Page} from '@playwright/test';
+import {expect, test as base} from './pages.fixture';
+import {ShopUser} from '../utils/shopApiClient';
+import {createTestUser} from '../utils/newUserDetails';
 
 type AuthFixtures = {
     testUser: ShopUser;
@@ -9,14 +9,14 @@ type AuthFixtures = {
 };
 
 export const test = base.extend<AuthFixtures>({
-    testUser: async ({ shopApi }, use) => {
+    testUser: async ({shopApi}, use) => {
         const user = createTestUser();
         await shopApi.createAccount(user);
         await use(user);
         await shopApi.deleteAccount(user.email, user.password);
     },
 
-    authenticatedShopPage: async ({ page, testUser, loginPage, homePage }, use) => {
+    authenticatedShopPage: async ({page, testUser, loginPage, homePage}, use) => {
         await page.goto('/login');
         await loginPage.login(testUser.email, testUser.password);
         await homePage.expectLoggedIn(testUser.name);
@@ -24,4 +24,4 @@ export const test = base.extend<AuthFixtures>({
     },
 });
 
-export { expect };
+export {expect};

@@ -1,7 +1,6 @@
 import {expect} from "@playwright/test";
-// import { epic, feature, story, severity, Severity } from "allure-js-commons";
 import {test} from '../src/fixtures/authenticatedShopPage';
-import {uniqueName, uniqueEmail} from '../src/utils/uniqueUserNameAndEmail';
+import {uniqueEmail, uniqueName} from '../src/utils/uniqueUserNameAndEmail';
 
 test.beforeEach(async ({page}) => {
     await page.addLocatorHandler(

@@ -1,4 +1,4 @@
-import {Page, expect, Locator} from "@playwright/test";
+import {expect, Locator, Page} from "@playwright/test";
 import {BasePage} from "./BasePage";
 import {newUserAccountInformation} from "../../utils/newUserDetails";
 
@@ -26,30 +26,30 @@ export class SignupPage extends BasePage {
 
         this.heading = page.getByText('Enter Account Information');
 
-        this.titleMrRadioButton = page.getByRole('radio', { name: 'Mr.' });
-        this.titleMrsRadioButton = page.getByRole('radio', { name: 'Mrs.' });
-        this.passwordInputField = page.getByRole('textbox', { name: 'Password' });
+        this.titleMrRadioButton = page.getByRole('radio', {name: 'Mr.'});
+        this.titleMrsRadioButton = page.getByRole('radio', {name: 'Mrs.'});
+        this.passwordInputField = page.getByRole('textbox', {name: 'Password'});
         this.dayDropdown = page.getByTestId('days');
         this.monthDropdown = page.getByTestId('months');
         this.yearDropdown = page.getByTestId('years');
-        this.firstNameInputField = page.getByRole('textbox', { name: 'First name' });
-        this.lastNameInputField = page.getByRole('textbox', { name: 'Last name' });
+        this.firstNameInputField = page.getByRole('textbox', {name: 'First name'});
+        this.lastNameInputField = page.getByRole('textbox', {name: 'Last name'});
         this.addressInputField = page.getByTestId('address');
         this.countryDropdown = page.getByTestId('country')
-        this.stateInputField = page.getByRole('textbox', { name: 'State' });
+        this.stateInputField = page.getByRole('textbox', {name: 'State'});
         this.cityInputField = page.getByTestId('city');
         this.zipCodeInputField = page.getByTestId('zipcode');
-        this.mobileNumberInputField = page.getByRole('textbox', { name: 'Mobile Number' });
+        this.mobileNumberInputField = page.getByRole('textbox', {name: 'Mobile Number'});
 
-        this.createAccountButton = page.getByRole('button', { name: 'Create Account' });
+        this.createAccountButton = page.getByRole('button', {name: 'Create Account'});
     };
 
-    async expectOpened():Promise<void> {
+    async expectOpened(): Promise<void> {
         await expect(this.page).toHaveURL('/signup');
         await expect(this.heading).toBeVisible();
     };
 
-    async fillInformationAndSubmit():Promise<void> {
+    async fillInformationAndSubmit(): Promise<void> {
         await this.expectOpened()
         await this.titleMrsRadioButton.click();
         await this.passwordInputField.fill(newUserAccountInformation.details.password);

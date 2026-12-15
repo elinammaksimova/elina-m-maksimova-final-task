@@ -1,5 +1,5 @@
-import { ShopUser } from './shopApiClient';
-import { uniqueName, uniqueEmail } from './uniqueUserNameAndEmail';
+import {ShopUser} from './shopApiClient';
+import {uniqueEmail, uniqueName} from './uniqueUserNameAndEmail';
 
 export const newUserAccountInformation = {
     details: {

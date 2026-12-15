@@ -1,14 +1,14 @@
-import { test as base, expect } from '@playwright/test';
-import { ShopApiClient } from '../utils/shopApiClient';
+import {expect, test as base} from '@playwright/test';
+import {ShopApiClient} from '../utils/shopApiClient';
 
 type ApiFixtures = {
     shopApi: ShopApiClient;
 };
 
 export const test = base.extend<ApiFixtures>({
-    shopApi: async ({ request }, use) => {
+    shopApi: async ({request}, use) => {
         await use(new ShopApiClient(request));
     },
 });
 
-export { expect };
+export {expect};

@@ -1,4 +1,4 @@
-import {Page}  from "@playwright/test";
+import {Page} from "@playwright/test";
 import {Header} from "../../components/Header";
 import {Footer} from "../../components/Footer";
 

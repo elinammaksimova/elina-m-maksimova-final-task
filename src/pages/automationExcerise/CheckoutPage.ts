@@ -1,4 +1,4 @@
-import {Page, expect, Locator} from "@playwright/test";
+import {expect, Locator, Page} from "@playwright/test";
 import {BasePage} from "./BasePage";
 import {newUserAccountInformation} from "../../utils/newUserDetails";
 
@@ -12,13 +12,13 @@ export class CheckoutPage extends BasePage {
     constructor(page: Page) {
         super(page);
 
-        this.heading = page.getByRole('heading', { name: 'Address Details' });
-        this.deliveryAddressHeadingLabel = page.getByRole('heading', { name: 'Your delivery address' });
-        this.deliveryAddressField = page.getByRole('list').filter({ has: this.deliveryAddressHeadingLabel});
-        this.placeOrderButton = page.getByRole('link', { name: 'Place Order' });
+        this.heading = page.getByRole('heading', {name: 'Address Details'});
+        this.deliveryAddressHeadingLabel = page.getByRole('heading', {name: 'Your delivery address'});
+        this.deliveryAddressField = page.getByRole('list').filter({has: this.deliveryAddressHeadingLabel});
+        this.placeOrderButton = page.getByRole('link', {name: 'Place Order'});
     }
 
-    async expectOpened():Promise<void> {
+    async expectOpened(): Promise<void> {
         await expect(this.page).toHaveURL('/checkout');
         await expect(this.heading).toBeVisible();
     };
@@ -26,7 +26,7 @@ export class CheckoutPage extends BasePage {
     async verifyAddressAndPlaceOrder(): Promise<void> {
         await this.expectOpened();
 
-        await expect(this.deliveryAddressField.getByRole('listitem').filter({hasText: /\S/})).toHaveText ([
+        await expect(this.deliveryAddressField.getByRole('listitem').filter({hasText: /\S/})).toHaveText([
             'Your delivery address',
             `${newUserAccountInformation.details.title} ${newUserAccountInformation.details.firstName} ${newUserAccountInformation.details.lastName}`,
             newUserAccountInformation.details.address,

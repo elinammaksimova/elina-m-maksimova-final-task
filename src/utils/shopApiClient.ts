@@ -1,4 +1,4 @@
-import { APIRequestContext, expect } from '@playwright/test';
+import {APIRequestContext, expect} from '@playwright/test';
 
 export type ProductCategory = {
     usertype: { usertype: string };
@@ -46,7 +46,8 @@ export type ShopUser = {
 export class ShopApiClient {
     private readonly baseUrl = 'https://automationexercise.com/api';
 
-    constructor(private readonly request: APIRequestContext) {}
+    constructor(private readonly request: APIRequestContext) {
+    }
 
     async getProducts(): Promise<ProductsResponse> {
         const response = await this.request.get(`${this.baseUrl}/productsList`);
@@ -56,7 +57,7 @@ export class ShopApiClient {
 
     async searchProducts(keyword: string): Promise<ProductsResponse> {
         const response = await this.request.post(`${this.baseUrl}/searchProduct`, {
-            form: { search_product: keyword },
+            form: {search_product: keyword},
         });
         expect(response.ok()).toBeTruthy();
         return await response.json();
@@ -96,7 +97,7 @@ export class ShopApiClient {
 
     async deleteAccount(email: string, password: string): Promise<void> {
         const response = await this.request.delete(`${this.baseUrl}/deleteAccount`, {
-            form: { email, password },
+            form: {email, password},
         });
         const body: MessageResponse = await response.json();
         expect(body.responseCode, `deleteAccount failed: ${body.message}`).toBe(200);
@@ -104,7 +105,7 @@ export class ShopApiClient {
 
     async verifyLogin(email: string, password: string): Promise<boolean> {
         const response = await this.request.post(`${this.baseUrl}/verifyLogin`, {
-            form: { email, password },
+            form: {email, password},
         });
         const body: MessageResponse = await response.json();
         return body.responseCode === 200;

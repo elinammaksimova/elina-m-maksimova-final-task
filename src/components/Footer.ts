@@ -1,4 +1,4 @@
-import {Locator, Page, expect} from "@playwright/test";
+import {expect, Locator, Page} from "@playwright/test";
 
 export class Footer {
 
@@ -13,8 +13,8 @@ export class Footer {
         this.page = page;
 
         this.footer = page.getByRole('contentinfo');
-        this.subscriptionHeading = this.footer.getByRole('heading', { name: 'Subscription' });
-        this.subscriptionEmailInputField = this.footer.getByRole('textbox', { name: 'Your email address' });
+        this.subscriptionHeading = this.footer.getByRole('heading', {name: 'Subscription'});
+        this.subscriptionEmailInputField = this.footer.getByRole('textbox', {name: 'Your email address'});
         this.subscriptionSubmitButton = this.footer.locator('#subscribe');
         this.subscriptionSuccessMessage = this.footer.getByText('You have been successfully subscribed!');
     };
@@ -28,7 +28,7 @@ export class Footer {
         await this.subscriptionEmailInputField.fill(email)
     }
 
-    async submitEmail():Promise<void> {
+    async submitEmail(): Promise<void> {
         await this.subscriptionSubmitButton.click();
     }
 
@@ -36,7 +36,7 @@ export class Footer {
         await expect(this.subscriptionSuccessMessage).toBeVisible();
     }
 
-    async expectSubscriptionEmailFieldEmpty():Promise<void> {
+    async expectSubscriptionEmailFieldEmpty(): Promise<void> {
         await expect(this.subscriptionEmailInputField).toHaveValue('');
     }
 }

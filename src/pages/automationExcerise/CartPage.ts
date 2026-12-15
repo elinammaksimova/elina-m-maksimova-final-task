@@ -1,7 +1,6 @@
-import {Page, expect, Locator} from "@playwright/test";
+import {expect, Locator, Page} from "@playwright/test";
 import {BasePage} from "./BasePage";
-import {Product} from "../../utils/product";
-import {parsePrice} from "../../utils/product";
+import {parsePrice, Product} from "../../utils/product";
 
 export class CartPage extends BasePage {
 
@@ -22,8 +21,8 @@ export class CartPage extends BasePage {
         this.shoppingCartLabel = page.getByText('Shopping Cart');
         this.cartIsEmptyLabel = page.getByText('Cart is empty!');
         this.proceedToCheckoutButton = page.getByText('Proceed To Checkout');
-        this.cartRows = page.getByRole('table').getByRole('row').filter({ has: page.getByRole('img', { name: 'Product Image' }) });
-        this.productNameLabels = this.cartRows.getByRole('heading', { level: 4 });
+        this.cartRows = page.getByRole('table').getByRole('row').filter({has: page.getByRole('img', {name: 'Product Image'})});
+        this.productNameLabels = this.cartRows.getByRole('heading', {level: 4});
         this.productCards = page.locator('.features_items .product-image-wrapper');
         this.productPriceLabels = this.cartRows.locator('.cart_price p');
         this.productQuantities = this.cartRows.getByRole('button');
@@ -31,11 +30,11 @@ export class CartPage extends BasePage {
         this.deleteButton = page.locator('.cart_quantity_delete')
     }
 
-    async expectOpened():Promise<void> {
+    async expectOpened(): Promise<void> {
         await expect(this.page).toHaveURL('/view_cart');
     };
 
-    async verifyCartAndProceed():Promise<void> {
+    async verifyCartAndProceed(): Promise<void> {
         await this.expectOpened();
         await expect(this.cartIsEmptyLabel).not.toBeVisible();
         await expect(this.shoppingCartLabel).toBeVisible();
@@ -62,13 +61,13 @@ export class CartPage extends BasePage {
         expect(actualSum).toBe(expectedSum);
     };
 
-    async removeAnItem(index: number):Promise<string> {
+    async removeAnItem(index: number): Promise<string> {
         const name = (await this.productNameLabels.nth(index).innerText()).trim();
         await this.deleteButton.nth(index).click();
         return name;
     }
 
-    async expectCartEmpty():Promise<void> {
+    async expectCartEmpty(): Promise<void> {
         if (await this.cartRows.count() === 0) {
             await expect(this.cartIsEmptyLabel).toBeVisible();
             await expect(this.cartIsEmptyLabel).toContainText('Cart is empty!');
@@ -76,6 +75,6 @@ export class CartPage extends BasePage {
     }
 
     async expectProductRemoved(name: string): Promise<void> {
-        await expect(this.productNameLabels.filter({ hasText: name })).toHaveCount(0);
+        await expect(this.productNameLabels.filter({hasText: name})).toHaveCount(0);
     };
 }

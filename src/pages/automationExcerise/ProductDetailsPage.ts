@@ -1,4 +1,4 @@
-import {Page, expect, Locator} from "@playwright/test";
+import {expect, Locator, Page} from "@playwright/test";
 import {BasePage} from "./BasePage";
 
 export class ProductDetailsPage extends BasePage {
@@ -16,13 +16,13 @@ export class ProductDetailsPage extends BasePage {
         super(page);
 
         this.productInformation = page.locator('.product-information');
-        this.productName = this.productInformation.getByRole('heading', { level: 2 });
+        this.productName = this.productInformation.getByRole('heading', {level: 2});
         this.category = this.productInformation.getByText('Category:');
         this.price = this.productInformation.getByText(/Rs\.\s*\d+/);
-        this.availability = this.productInformation.locator('p', { hasText: 'Availability:' });
-        this.condition = this.productInformation.locator('p', { hasText: 'Condition:' });
-        this.brand = this.productInformation.locator('p', { hasText: 'Brand:' });
-        this.addToCartButton = this.productInformation.getByRole('button', { name: 'Add to cart' });
+        this.availability = this.productInformation.locator('p', {hasText: 'Availability:'});
+        this.condition = this.productInformation.locator('p', {hasText: 'Condition:'});
+        this.brand = this.productInformation.locator('p', {hasText: 'Brand:'});
+        this.addToCartButton = this.productInformation.getByRole('button', {name: 'Add to cart'});
     };
 
     async expectOpened(): Promise<void> {

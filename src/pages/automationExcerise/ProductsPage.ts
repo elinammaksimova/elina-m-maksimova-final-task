@@ -1,7 +1,6 @@
-import {Page, expect, Locator} from "@playwright/test";
+import {expect, Locator, Page} from "@playwright/test";
 import {BasePage} from "./BasePage";
-import {Product} from "../../utils/product";
-import {parsePrice} from "../../utils/product";
+import {parsePrice, Product} from "../../utils/product";
 
 export class ProductsPage extends BasePage {
 
@@ -21,18 +20,18 @@ export class ProductsPage extends BasePage {
     constructor(page: Page) {
         super(page);
 
-        this.heading = page.getByRole('heading', { name: 'All Products' });
+        this.heading = page.getByRole('heading', {name: 'All Products'});
         this.productCards = page.locator('.features_items .product-image-wrapper');
         this.productNameLabels = this.productCards.locator('.productinfo p');
         this.productPriceLabels = this.productCards.locator('.productinfo h2');
         this.productHoverAddToCartButtons = this.productCards.locator('.product-overlay .add-to-cart');
-        this.addedLabel = page.getByRole('heading', { name: 'Added!' });
-        this.continueShoppingButton = page.locator('#cartModal').getByRole('button', { name: 'Continue Shopping' });
-        this.viewCartLink = page.locator('#cartModal').getByRole('link', { name: 'View Cart' });
-        this.searchBar = page.getByRole('textbox', { name: 'Search Product' });
+        this.addedLabel = page.getByRole('heading', {name: 'Added!'});
+        this.continueShoppingButton = page.locator('#cartModal').getByRole('button', {name: 'Continue Shopping'});
+        this.viewCartLink = page.locator('#cartModal').getByRole('link', {name: 'View Cart'});
+        this.searchBar = page.getByRole('textbox', {name: 'Search Product'});
         this.searchButton = page.locator('#submit_search');
-        this.searchedProductsHeader = page.getByRole('heading', { name: 'Searched Products' });
-        this.viewProductLink = this.productCards.getByRole('link', { name: 'View Product' });
+        this.searchedProductsHeader = page.getByRole('heading', {name: 'Searched Products'});
+        this.viewProductLink = this.productCards.getByRole('link', {name: 'View Product'});
 
     };
 
@@ -40,7 +39,7 @@ export class ProductsPage extends BasePage {
         await this.page.goto('/products');
     };
 
-    async expectOpened():Promise<void> {
+    async expectOpened(): Promise<void> {
         await expect(this.page).toHaveURL('/products');
         await expect(this.heading).toBeVisible();
     };
@@ -58,12 +57,12 @@ export class ProductsPage extends BasePage {
         return product;
     };
 
-    async viewCartFromModal():Promise<void> {
+    async viewCartFromModal(): Promise<void> {
         await expect(this.addedLabel).toBeVisible();
         await this.viewCartLink.click();
     };
 
-    async searchQuery(item: string):Promise<void> {
+    async searchQuery(item: string): Promise<void> {
         await this.searchBar.fill(item);
     }
 
@@ -71,22 +70,22 @@ export class ProductsPage extends BasePage {
         await this.searchButton.click();
     }
 
-    async expectHeadingPresent(item: string):Promise<void> {
+    async expectHeadingPresent(item: string): Promise<void> {
         await expect(this.page).toHaveURL(`/products?search=${encodeURIComponent(item)}`);
         await expect(this.searchedProductsHeader).toBeVisible();
     }
 
-    async expectProductsContainSearchQuery(item: string):Promise<void> {
+    async expectProductsContainSearchQuery(item: string): Promise<void> {
         for (const name of await this.productNameLabels.all()) {
-            await expect.soft(name, `Product card should contain "${item}" in their name.`).toContainText(item, { ignoreCase: true });
+            await expect.soft(name, `Product card should contain "${item}" in their name.`).toContainText(item, {ignoreCase: true});
         }
     }
 
-    async expectAtLeastOneProduct():Promise<void> {
+    async expectAtLeastOneProduct(): Promise<void> {
         await expect(this.productNameLabels.first()).toBeVisible();
     }
 
-    async continueShoppingFromModal():Promise<void> {
+    async continueShoppingFromModal(): Promise<void> {
         await expect(this.addedLabel).toBeVisible();
         await this.continueShoppingButton.click();
         await expect(this.addedLabel).toBeHidden();
