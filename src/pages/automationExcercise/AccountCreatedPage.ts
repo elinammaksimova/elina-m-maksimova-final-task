@@ -15,12 +15,12 @@ export class AccountCreatedPage extends BasePage {
         this.continueButton = page.getByTestId('continue-button');
     };
 
-    async expectOpened(): Promise<void> {
+    async assertOnPage(): Promise<void> {
         await expect(this.page).toHaveURL('/account_created');
     };
 
     async verifyAccountCreatedAndContinue(): Promise<void> {
-        await this.expectOpened();
+        await this.assertOnPage();
         await expect(this.heading).toBeVisible();
         await expect(this.confirmationText).toBeVisible();
 

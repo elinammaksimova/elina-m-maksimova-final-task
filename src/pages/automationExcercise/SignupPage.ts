@@ -1,6 +1,6 @@
 import {expect, Locator, Page} from "@playwright/test";
 import {BasePage} from "./BasePage";
-import {newUserAccountInformation} from "../../utils/newUserDetails";
+import {ShopUser} from "../../utils/shopApiClient";
 
 export class SignupPage extends BasePage {
 
@@ -44,26 +44,26 @@ export class SignupPage extends BasePage {
         this.createAccountButton = page.getByRole('button', {name: 'Create Account'});
     };
 
-    async expectOpened(): Promise<void> {
+    async assertOnPage(): Promise<void> {
         await expect(this.page).toHaveURL('/signup');
         await expect(this.heading).toBeVisible();
     };
 
-    async fillInformationAndSubmit(): Promise<void> {
-        await this.expectOpened()
-        await this.titleMrsRadioButton.click();
-        await this.passwordInputField.fill(newUserAccountInformation.details.password);
-        await this.dayDropdown.selectOption(newUserAccountInformation.details.day);
-        await this.monthDropdown.selectOption(newUserAccountInformation.details.month);
-        await this.yearDropdown.selectOption(newUserAccountInformation.details.year);
-        await this.firstNameInputField.fill(newUserAccountInformation.details.firstName);
-        await this.lastNameInputField.fill(newUserAccountInformation.details.lastName);
-        await this.addressInputField.fill(newUserAccountInformation.details.address);
-        await this.countryDropdown.selectOption(newUserAccountInformation.details.country);
-        await this.stateInputField.fill(newUserAccountInformation.details.state);
-        await this.cityInputField.fill(newUserAccountInformation.details.city);
-        await this.zipCodeInputField.fill(newUserAccountInformation.details.zipcode);
-        await this.mobileNumberInputField.fill(newUserAccountInformation.details.mobileNumber);
+    async fillInformationAndSubmit(user: ShopUser): Promise<void> {
+        await this.assertOnPage()
+        await (user.title === 'Mr' ? this.titleMrRadioButton : this.titleMrsRadioButton).click();
+        await this.passwordInputField.fill(user.password);
+        await this.dayDropdown.selectOption(user.birthDay);
+        await this.monthDropdown.selectOption(user.birthMonth);
+        await this.yearDropdown.selectOption(user.birthYear);
+        await this.firstNameInputField.fill(user.firstName);
+        await this.lastNameInputField.fill(user.lastName);
+        await this.addressInputField.fill(user.address1);
+        await this.countryDropdown.selectOption(user.country);
+        await this.stateInputField.fill(user.state);
+        await this.cityInputField.fill(user.city);
+        await this.zipCodeInputField.fill(user.zipcode);
+        await this.mobileNumberInputField.fill(user.mobileNumber);
 
         await this.createAccountButton.click();
     };

@@ -30,13 +30,13 @@ export class PaymentPage extends BasePage {
         this.orderIDLabel = page.getByText('Order ID');
     };
 
-    async expectOpened(): Promise<void> {
+    async assertOnPage(): Promise<void> {
         await expect(this.page).toHaveURL('/payment');
         await expect(this.heading).toBeVisible();
     };
 
     async fillPaymentInformationAndConfirmOrder(): Promise<void> {
-        await this.expectOpened();
+        await this.assertOnPage();
         await this.nameOnCardInputField.fill(cardDetails.details.nameOnCard);
         await this.cardNumberInputField.fill(cardDetails.details.cardNumber);
         await this.cvcInputField.fill(cardDetails.details.cvc);

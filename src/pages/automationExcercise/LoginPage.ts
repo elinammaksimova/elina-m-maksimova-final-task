@@ -24,13 +24,13 @@ export class LoginPage extends BasePage {
         this.signupButton = page.getByRole('button', {name: 'Signup'});
     };
 
-    async expectOpened(): Promise<void> {
+    async assertOnPage(): Promise<void> {
         await expect(this.page).toHaveURL('/login');
         await expect(this.loginLabel).toBeVisible();
     };
 
     async startNewUserSignup(name: string, email: string): Promise<void> {
-        await this.expectOpened();
+        await this.assertOnPage();
         await this.nameInputField.fill(name);
         await this.newUserEmailInputField.fill(email);
 

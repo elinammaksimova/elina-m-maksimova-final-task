@@ -1,7 +1,7 @@
-import {expect} from "@playwright/test";
-import {test} from '../src/fixtures/authenticatedShopPage';
-import {uniqueEmail, uniqueName} from '../src/utils/uniqueUserNameAndEmail';
-import { allureLabels, Severity } from '../src/utils/allureLabels';
+import {deleteTestUserAfterEach, expect, test} from '../src/fixtures/authenticatedShopPage';
+import {generateUser} from '../src/utils/newUserDetails';
+import {allureLabels, Severity} from '../src/utils/allureLabels';
+import {ShopUser} from "../src/utils/shopApiClient";
 
 test.beforeEach(async ({page}) => {
     await page.addLocatorHandler(
@@ -15,18 +15,17 @@ test.beforeEach(async ({page}) => {
 });
 
 test.describe('A new user can register, add a product to the cart, and complete a full checkout — verifying the order confirmation at the end.', () => {
-    let name: string;
-    let email: string;
+    let user: ShopUser;
 
-    test.beforeEach(async ({request}) => {
+    test.beforeEach(async ({shopApi}) => {
         await test.step('Preconditions: No existing account for the generated email', async () => {
-            name = uniqueName();
-            email = uniqueEmail();
-
-            const response = await request.get('/api/getUserDetailByEmail', {params: {email}});
-            const body = await response.json();
-            expect(body.responseCode, `Precondition failed: account ${email} already exists`).toBe(404);
+            user = generateUser();
+            expect(await shopApi.userExists(user.email), `Precondition failed: account ${user.email} already exists`).toBe(false);
         });
+    });
+
+    test.afterEach(async ({shopApi}) => {
+        await shopApi.deleteAccount(user.email, user.password);
     });
 
     test('TC-SHOP-001 — Happy path: Full shopping flow (register -> browse -> checkout)', async ({
@@ -47,7 +46,8 @@ test.describe('A new user can register, add a product to the cart, and complete 
         });
 
         await test.step('Navigate to home page.', async () => {
-            await homePage.expectOpened();
+            await homePage.open();
+            await homePage.assertOnPage();
         });
 
         await test.step('Click "Signup / Login" in the navigation', async () => {
@@ -55,19 +55,19 @@ test.describe('A new user can register, add a product to the cart, and complete 
         });
 
         await test.step('In the New User Signup form, enter a unique name and email, then click Signup', async () => {
-            await loginPage.startNewUserSignup(name, email);
+            await loginPage.startNewUserSignup(user.name, user.email);
         });
 
         await test.step('Fill in the account creation form (title, name, email, password, date of birth, address fields, country, mobile number) and click Create Account', async () => {
-            await signupPage.fillInformationAndSubmit();
+            await signupPage.fillInformationAndSubmit(user);
         });
 
         await test.step('Verify the "Account Created!" confirmation page is shown, then click Continue', async () => {
             await accountCreatedPage.verifyAccountCreatedAndContinue();
         });
 
-        await test.step(`Confirm the navbar shows 'Logged in as ${name}'`, async () => {
-            await homePage.expectLoggedIn(name);
+        await test.step(`Confirm the navbar shows 'Logged in as ${user.name}'`, async () => {
+            await homePage.expectLoggedIn(user.name);
         });
 
         await test.step('Navigate to the Products page', async () => {
@@ -87,7 +87,7 @@ test.describe('A new user can register, add a product to the cart, and complete 
         });
 
         await test.step('On the checkout page, verify the delivery address matches the address entered during registration, then click Place Order', async () => {
-            await checkoutPage.verifyAddressAndPlaceOrder();
+            await checkoutPage.verifyAddressAndPlaceOrder(user);
         });
 
         await test.step('Fill in card details (name, number, CVC, expiry) and click Pay and Confirm Order', async () => {
@@ -123,7 +123,7 @@ test.describe('Searching for a product keyword filters the product list to match
         const searchQuery = 'dress';
         await test.step('Navigate to the Products page', async () => {
             await productsPage.open();
-            await productsPage.expectOpened();
+            await productsPage.assertOnPage();
         });
 
         await test.step(`Enter "${searchQuery}" in the search input field`, async () => {
@@ -162,7 +162,7 @@ test.describe('Adding two different products to the cart results in both items a
 
         await test.step('Navigate to the Products page', async () => {
             await productsPage.open();
-            await productsPage.expectOpened();
+            await productsPage.assertOnPage();
         });
 
         const firstProduct = await test.step('Hover over the first product and click Add to cart; in the modal click Continue Shopping', async () => {
@@ -177,7 +177,7 @@ test.describe('Adding two different products to the cart results in both items a
 
         await test.step('View Cart', async () => {
             await productsPage.viewCartFromModal();
-            await cartPage.expectOpened();
+            await cartPage.assertOnPage();
         });
 
         const addedProducts = [firstProduct, secondProduct];
@@ -200,8 +200,9 @@ test.describe('Deleting an item from the cart removes it from the product table;
     test.beforeEach(async ({productsPage}) => {
         await test.step('Preconditions: At least one product is already in the cart', async () => {
             await productsPage.open();
-            await productsPage.expectOpened();
+            await productsPage.assertOnPage();
             await productsPage.addItemToCart(0);
+            await productsPage.continueShoppingFromModal();
         });
     });
 
@@ -221,8 +222,8 @@ test.describe('Deleting an item from the cart removes it from the product table;
         page.on('pageerror', error => pageErrors.push(error));
 
         await test.step('Navigate to /view_cart', async () => {
-            await productsPage.viewCartFromModal();
-            await cartPage.expectOpened();
+            await cartPage.open();
+            await cartPage.assertOnPage();
         });
 
         const removedProduct = await test.step('Click the x (delete) icon in the row of the product to remove', async () => {
@@ -258,12 +259,12 @@ test.describe('Opening a product\'s detail page displays the name, category, pri
 
         await test.step('Navigate to the Products page', async () => {
             await productsPage.open();
-            await productsPage.expectOpened();
+            await productsPage.assertOnPage();
         });
 
         await test.step('Click "View Product" for any product in the list', async () => {
             await productsPage.openProductDetails(0);
-            await productDetailsPage.expectOpened();
+            await productDetailsPage.assertOnPage();
         });
 
         await test.step('Product name heading is visible and non-empty', async () => {
@@ -387,11 +388,11 @@ test.describe('A visitor can subscribe to the newsletter from the footer without
             severity: Severity.MINOR,
         });
 
-        const email = uniqueEmail();
+        const {email} = generateUser();
 
         await test.step('Navigate to / (home page)', async () => {
             await homePage.open();
-            await homePage.expectOpened();
+            await homePage.assertOnPage();
         });
 
         await test.step('Scroll to the Subscription section in the footer', async () => {
@@ -418,6 +419,7 @@ test.describe('A visitor can subscribe to the newsletter from the footer without
 
 
 test.describe('A logged-in user who navigates directly to /login is redirected to the home page, preventing double-login.', () => {
+    deleteTestUserAfterEach();
     test('TC-SHOP-010 — Session: authenticated user is redirected away from the login page', async ({
                                                                                                         authenticatedShopPage,
                                                                                                         homePage,
@@ -435,7 +437,7 @@ test.describe('A logged-in user who navigates directly to /login is redirected t
         });
 
         await test.step('Wait for navigation to settle', async () => {
-            await authenticatedShopPage.waitForLoadState('load');
+            await authenticatedShopPage.waitForURL('/');
         });
 
         await test.step('The final URL is / (home page), not /login', async () => {

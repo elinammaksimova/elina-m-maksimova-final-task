@@ -1,7 +1,7 @@
 import * as allure from 'allure-js-commons';
-import { Severity } from 'allure-js-commons';
+import {Severity} from 'allure-js-commons';
 
-export { Severity };
+export {Severity};
 
 export async function allureLabels(labels: {
     epic: string;

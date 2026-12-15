@@ -11,8 +11,7 @@ export class HomePage extends BasePage {
         await this.page.goto('/');
     };
 
-    async expectOpened(): Promise<void> {
-        await this.open();
+    async assertOnPage(): Promise<void> {
         await expect(this.page).toHaveURL('/');
     };
 

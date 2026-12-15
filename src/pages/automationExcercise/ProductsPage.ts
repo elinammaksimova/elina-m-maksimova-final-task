@@ -16,6 +16,7 @@ export class ProductsPage extends BasePage {
     readonly searchButton: Locator;
     readonly searchedProductsHeader: Locator;
     readonly viewProductLink: Locator;
+    readonly cartModal: Locator;
 
     constructor(page: Page) {
         super(page);
@@ -32,14 +33,19 @@ export class ProductsPage extends BasePage {
         this.searchButton = page.locator('#submit_search');
         this.searchedProductsHeader = page.getByRole('heading', {name: 'Searched Products'});
         this.viewProductLink = this.productCards.getByRole('link', {name: 'View Product'});
-
+        this.cartModal = page.locator('#cartModal');
     };
 
     async open(): Promise<void> {
+        const productsResponse = this.page.waitForResponse(
+            response => new URL(response.url()).pathname === '/products' && response.ok()
+        );
         await this.page.goto('/products');
+        await productsResponse;
+        await expect(this.productCards.first()).toBeVisible();
     };
 
-    async expectOpened(): Promise<void> {
+    async assertOnPage(): Promise<void> {
         await expect(this.page).toHaveURL('/products');
         await expect(this.heading).toBeVisible();
     };
@@ -53,6 +59,7 @@ export class ProductsPage extends BasePage {
         await this.productCards.nth(index).hover();
         await expect(this.productHoverAddToCartButtons.nth(index)).toBeVisible();
         await this.productHoverAddToCartButtons.nth(index).click();
+        await expect(this.cartModal).toBeVisible();
 
         return product;
     };

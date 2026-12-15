@@ -1,13 +1,13 @@
 import {expect, test as base} from './base.fixture';
-import {HomePage} from "../pages/automationExcerise/HomePage"
-import {LoginPage} from "../pages/automationExcerise/LoginPage"
-import {SignupPage} from "../pages/automationExcerise/SignupPage"
-import {AccountCreatedPage} from "../pages/automationExcerise/AccountCreatedPage";
-import {ProductsPage} from "../pages/automationExcerise/ProductsPage";
-import {CartPage} from "../pages/automationExcerise/CartPage";
-import {CheckoutPage} from "../pages/automationExcerise/CheckoutPage";
-import {PaymentPage} from "../pages/automationExcerise/PaymentPage";
-import {ProductDetailsPage} from "../pages/automationExcerise/ProductDetailsPage";
+import {HomePage} from "../pages/automationExcercise/HomePage"
+import {LoginPage} from "../pages/automationExcercise/LoginPage"
+import {SignupPage} from "../pages/automationExcercise/SignupPage"
+import {AccountCreatedPage} from "../pages/automationExcercise/AccountCreatedPage";
+import {ProductsPage} from "../pages/automationExcercise/ProductsPage";
+import {CartPage} from "../pages/automationExcercise/CartPage";
+import {CheckoutPage} from "../pages/automationExcercise/CheckoutPage";
+import {PaymentPage} from "../pages/automationExcercise/PaymentPage";
+import {ProductDetailsPage} from "../pages/automationExcercise/ProductDetailsPage";
 
 type PageObjects = {
     homePage: HomePage,

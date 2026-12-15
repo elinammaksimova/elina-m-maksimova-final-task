@@ -1,32 +1,16 @@
 import {ShopUser} from './shopApiClient';
 import {uniqueEmail, uniqueName} from './uniqueUserNameAndEmail';
 
-export const newUserAccountInformation = {
-    details: {
-        title: 'Mrs.',
-        password: 'Password123!',
-        day: '25',
-        month: 'August',
-        year: '1995',
-        firstName: 'Joanna',
-        lastName: 'Doe',
-        address: '98 Harmon Cove Tower',
-        country: 'United States',
-        state: 'New York',
-        city: 'Secaucus',
-        zipcode: '07094',
-        mobileNumber: '+1-543-348-9337'
-    }
-}
+export function generateUser(): ShopUser {
+    const id = `${Date.now()}${Math.floor(Math.random() * 1000)}`;
 
-export function createTestUser(): ShopUser {
     return {
         name: uniqueName(),
         email: uniqueEmail(),
-        password: 'Test12345!',
+        password: `Pw-${id}-${Math.random().toString(36).slice(2, 8)}`,
         title: 'Mrs',
-        birthDay: '10',
-        birthMonth: 'May',
+        birthDay: '25',
+        birthMonth: 'August',
         birthYear: '1995',
         firstName: 'Joanna',
         lastName: 'Doe',

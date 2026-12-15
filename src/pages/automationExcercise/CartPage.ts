@@ -9,7 +9,6 @@ export class CartPage extends BasePage {
     readonly proceedToCheckoutButton: Locator;
     readonly cartRows: Locator;
     readonly productNameLabels: Locator;
-    readonly productCards: Locator;
     readonly productPriceLabels: Locator;
     readonly productQuantities: Locator;
     readonly productTotals: Locator;
@@ -23,19 +22,22 @@ export class CartPage extends BasePage {
         this.proceedToCheckoutButton = page.getByText('Proceed To Checkout');
         this.cartRows = page.getByRole('table').getByRole('row').filter({has: page.getByRole('img', {name: 'Product Image'})});
         this.productNameLabels = this.cartRows.getByRole('heading', {level: 4});
-        this.productCards = page.locator('.features_items .product-image-wrapper');
         this.productPriceLabels = this.cartRows.locator('.cart_price p');
         this.productQuantities = this.cartRows.getByRole('button');
         this.productTotals = this.cartRows.locator('.cart_total_price');
         this.deleteButton = page.locator('.cart_quantity_delete')
     }
 
-    async expectOpened(): Promise<void> {
+    async open(): Promise<void> {
+        await this.page.goto('/view_cart');
+    };
+
+    async assertOnPage(): Promise<void> {
         await expect(this.page).toHaveURL('/view_cart');
     };
 
     async verifyCartAndProceed(): Promise<void> {
-        await this.expectOpened();
+        await this.assertOnPage();
         await expect(this.cartIsEmptyLabel).not.toBeVisible();
         await expect(this.shoppingCartLabel).toBeVisible();
 
@@ -62,8 +64,12 @@ export class CartPage extends BasePage {
     };
 
     async removeAnItem(index: number): Promise<string> {
+        const rowsBefore = await this.cartRows.count();
         const name = (await this.productNameLabels.nth(index).innerText()).trim();
+
         await this.deleteButton.nth(index).click();
+        await expect.poll(() => this.cartRows.count()).toBe(rowsBefore - 1);
+
         return name;
     }
 

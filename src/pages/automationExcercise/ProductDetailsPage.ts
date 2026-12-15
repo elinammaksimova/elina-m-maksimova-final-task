@@ -25,7 +25,7 @@ export class ProductDetailsPage extends BasePage {
         this.addToCartButton = this.productInformation.getByRole('button', {name: 'Add to cart'});
     };
 
-    async expectOpened(): Promise<void> {
+    async assertOnPage(): Promise<void> {
         await expect(this.page).toHaveURL(/\/product_details\/\d+/);
         await expect(this.productInformation).toBeVisible();
     };

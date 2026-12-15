@@ -1,6 +1,6 @@
 import {expect, Locator, Page} from "@playwright/test";
 import {BasePage} from "./BasePage";
-import {newUserAccountInformation} from "../../utils/newUserDetails";
+import {ShopUser} from "../../utils/newUserDetails";
 
 export class CheckoutPage extends BasePage {
 
@@ -18,21 +18,21 @@ export class CheckoutPage extends BasePage {
         this.placeOrderButton = page.getByRole('link', {name: 'Place Order'});
     }
 
-    async expectOpened(): Promise<void> {
+    async assertOnPage(): Promise<void> {
         await expect(this.page).toHaveURL('/checkout');
         await expect(this.heading).toBeVisible();
     };
 
-    async verifyAddressAndPlaceOrder(): Promise<void> {
-        await this.expectOpened();
+    async verifyAddressAndPlaceOrder(user: ShopUser): Promise<void> {
+        await this.assertOnPage();
 
         await expect(this.deliveryAddressField.getByRole('listitem').filter({hasText: /\S/})).toHaveText([
             'Your delivery address',
-            `${newUserAccountInformation.details.title} ${newUserAccountInformation.details.firstName} ${newUserAccountInformation.details.lastName}`,
-            newUserAccountInformation.details.address,
-            `${newUserAccountInformation.details.city} ${newUserAccountInformation.details.state} ${newUserAccountInformation.details.zipcode}`,
-            newUserAccountInformation.details.country,
-            newUserAccountInformation.details.mobileNumber,
+            `${user.title}. ${user.firstName} ${user.lastName}`,
+            user.address1,
+            `${user.city} ${user.state} ${user.zipcode}`,
+            user.country,
+            user.mobileNumber,
         ]);
 
         await this.placeOrderButton.click();
