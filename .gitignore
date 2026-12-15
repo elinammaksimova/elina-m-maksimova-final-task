@@ -4,21 +4,12 @@ node_modules/
 # Playwright output
 /test-results/
 /playwright-report/
-/blob-report/
 /playwright/.cache/
 /playwright/.auth/
-
-# Environment variables / secrets
-.env
-.env.*
 
 # IDE
 .idea/
 
-# OS files
-.DS_Store
-Thumbs.db
-
-# Logs
-*.log
-npm-debug.log*
+# Allure output
+allure-results/
+allure-report/

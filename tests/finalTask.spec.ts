@@ -1,6 +1,7 @@
 import {expect} from "@playwright/test";
 import {test} from '../src/fixtures/authenticatedShopPage';
 import {uniqueEmail, uniqueName} from '../src/utils/uniqueUserNameAndEmail';
+import { allureLabels, Severity } from '../src/utils/allureLabels';
 
 test.beforeEach(async ({page}) => {
     await page.addLocatorHandler(
@@ -38,6 +39,12 @@ test.describe('A new user can register, add a product to the cart, and complete 
                                                                                                      checkoutPage,
                                                                                                      paymentPage
                                                                                                  }) => {
+        await allureLabels({
+            epic: 'Shopping',
+            feature: 'Checkout',
+            story: 'Full E2E flow',
+            severity: Severity.CRITICAL,
+        });
 
         await test.step('Navigate to home page.', async () => {
             await homePage.expectOpened();
@@ -106,6 +113,13 @@ test.describe('Searching for a product keyword filters the product list to match
     test('TC-SHOP-002 — Search: keyword search returns only matching products', async ({
                                                                                            productsPage
                                                                                        }) => {
+        await allureLabels({
+            epic: 'Shopping',
+            feature: 'Product Saerch',
+            story: 'Keyword search',
+            severity: Severity.NORMAL,
+        });
+
         const searchQuery = 'dress';
         await test.step('Navigate to the Products page', async () => {
             await productsPage.open();
@@ -139,6 +153,13 @@ test.describe('Adding two different products to the cart results in both items a
                                                                                            productsPage,
                                                                                            cartPage
                                                                                        }) => {
+        await allureLabels({
+            epic: 'Shopping',
+            feature: 'Cart',
+            story: 'Add multiple products',
+            severity: Severity.NORMAL,
+        });
+
         await test.step('Navigate to the Products page', async () => {
             await productsPage.open();
             await productsPage.expectOpened();
@@ -189,6 +210,12 @@ test.describe('Deleting an item from the cart removes it from the product table;
                                                                                productsPage,
                                                                                cartPage
                                                                            }) => {
+        await allureLabels({
+            epic: 'Shopping',
+            feature: 'Cart',
+            story: 'Remove product',
+            severity: Severity.NORMAL,
+        });
 
         const pageErrors: Error[] = [];
         page.on('pageerror', error => pageErrors.push(error));
@@ -222,6 +249,13 @@ test.describe('Opening a product\'s detail page displays the name, category, pri
                                                                                                  productsPage,
                                                                                                  productDetailsPage
                                                                                              }) => {
+        await allureLabels({
+            epic: 'Shopping',
+            feature: 'Product Detail',
+            story: 'View product info',
+            severity: Severity.MINOR,
+        });
+
         await test.step('Navigate to the Products page', async () => {
             await productsPage.open();
             await productsPage.expectOpened();
@@ -248,6 +282,13 @@ test.describe('Opening a product\'s detail page displays the name, category, pri
 
 test.describe('The products API endpoint responds with a 200 response code and a non-empty array of product objects that each have the required fields.', () => {
     test('TC-SHOP-006 — API: GET /api/productsList returns a valid product list', async ({shopApi}) => {
+        await allureLabels({
+            epic: 'API',
+            feature: 'Product API',
+            story: 'List all products',
+            severity: Severity.CRITICAL,
+        });
+
         const body = await test.step('Send GET /api/productsList and parse the JSON response', async () => {
             return await shopApi.getProducts();
         });
@@ -282,6 +323,13 @@ test.describe('The products API endpoint responds with a 200 response code and a
 
 test.describe('Searching via the API with a valid keyword returns products whose names contain that keyword.', () => {
     test('TC-SHOP-007 — API: POST /api/searchProduct returns matching results', async ({shopApi}) => {
+        await allureLabels({
+            epic: 'API',
+            feature: 'Products API',
+            story: 'Search products',
+            severity: Severity.NORMAL,
+        });
+
         const keyword = 'top';
 
         const body = await test.step(`Send POST /api/searchProduct with body search_product=${keyword} and parse the JSON response`, async () => {
@@ -307,6 +355,13 @@ test.describe('Searching via the API with a valid keyword returns products whose
 
 test.describe('Calling the search endpoint without the required search_product parameter returns a 400 error response.', () => {
     test('TC-SHOP-008 — API: POST /api/searchProduct with missing parameter returns 400', async ({shopApi}) => {
+        await allureLabels({
+            epic: 'API',
+            feature: 'Products API',
+            story: 'Missing parameter',
+            severity: Severity.MINOR,
+        });
+
         const body = await test.step('Send POST /api/searchProduct with an empty body (no search_product field) and parse the JSON response', async () => {
             return await shopApi.searchProductsWithoutParameter();
         });
@@ -325,6 +380,13 @@ test.describe('Calling the search endpoint without the required search_product p
 
 test.describe('A visitor can subscribe to the newsletter from the footer without being logged in and sees a confirmation', () => {
     test('TC-SHOP-009 — Subscription: subscribing from the footer shows a success message', async ({homePage}) => {
+        await allureLabels({
+            epic: 'Marketing',
+            feature: 'Newsletter',
+            story: 'Footer subscription',
+            severity: Severity.MINOR,
+        });
+
         const email = uniqueEmail();
 
         await test.step('Navigate to / (home page)', async () => {
@@ -361,6 +423,13 @@ test.describe('A logged-in user who navigates directly to /login is redirected t
                                                                                                         homePage,
                                                                                                         testUser
                                                                                                     }) => {
+        await allureLabels({
+            epic: 'Auth',
+            feature: 'Session',
+            story: 'Redirect logged-in user',
+            severity: Severity.MINOR,
+        });
+
         await test.step('With an authenticated page, navigate directly to /login', async () => {
             await authenticatedShopPage.goto('/login');
         });

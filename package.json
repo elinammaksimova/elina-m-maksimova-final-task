@@ -8,10 +8,11 @@
   },
   "dependencies": {
     "@playwright/test": "^1.66.0",
-    "allure-js-commons": "^3.16.0",
     "playwright": "^1.66.0"
   },
   "devDependencies": {
+    "allure-js-commons": "^3.16.0",
+    "allure-playwright": "^3.16.0",
     "typescript": "^6.0.3"
   },
   "private": true
