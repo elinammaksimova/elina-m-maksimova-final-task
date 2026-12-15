@@ -8,7 +8,7 @@ export type ProductCategory = {
 export type ApiProduct = {
     id: number;
     name: string;
-    price: string;       // e.g. "Rs. 500"
+    price: string;
     brand: string;
     category: ProductCategory;
 };
@@ -18,7 +18,7 @@ export type ProductsResponse = {
     products: ApiProduct[];
 };
 
-type MessageResponse = {
+export type MessageResponse = {
     responseCode: number;
     message: string;
 };
@@ -58,6 +58,12 @@ export class ShopApiClient {
         const response = await this.request.post(`${this.baseUrl}/searchProduct`, {
             form: { search_product: keyword },
         });
+        expect(response.ok()).toBeTruthy();
+        return await response.json();
+    }
+
+    async searchProductsWithoutParameter(): Promise<MessageResponse> {
+        const response = await this.request.post(`${this.baseUrl}/searchProduct`);
         expect(response.ok()).toBeTruthy();
         return await response.json();
     }

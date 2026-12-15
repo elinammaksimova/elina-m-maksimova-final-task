@@ -7,6 +7,7 @@ export class LoginPage extends BasePage {
     readonly currentUserEmailInputField: Locator;
     readonly passwordInputField: Locator;
     readonly loginButton: Locator;
+
     readonly nameInputField: Locator;
     readonly newUserEmailInputField: Locator;
     readonly signupButton: Locator;
@@ -35,4 +36,10 @@ export class LoginPage extends BasePage {
 
         await this.signupButton.click();
     };
+
+    async login(email: string, password: string): Promise<void> {
+        await this.currentUserEmailInputField.fill(email);
+        await this.passwordInputField.fill(password);
+        await this.loginButton.click();
+    }
 }
