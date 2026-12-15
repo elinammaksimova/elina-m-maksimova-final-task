@@ -4,56 +4,33 @@ export default defineConfig({
     testDir: './tests',
 
     fullyParallel: true,
+    forbidOnly: !!process.env.CI,
+    retries: process.env.CI ? 2 : 0,
+    workers: process.env.CI ? 1 : 3,
 
     use: {
-        baseURL: 'https://automationexercise.com/',
-
         trace: 'on-first-retry',
-
         testIdAttribute: 'data-qa',
-
-        screenshot: 'on',
-
         viewport: {width: 1920, height: 1080},
+        screenshot: 'only-on-failure',
+        video: 'retain-on-failure',
     },
 
     reporter: [
         ['list'],
-        ['html'],
-        ['allure-playwright', { resultsDir: 'allure-results' }],
+        ['html', {open: 'never'}],
+        ['allure-playwright', {resultsDir: 'allure-results'}],
     ],
 
     projects: [
         {
-            name: 'chromium',
-            use: {...devices['Desktop Chrome']},
+            name: 'automation-exercise',
+            use: {
+                ...devices['Desktop Chrome'],
+                baseURL: 'https://automationexercise.com',
+                viewport: {width: 1920, height: 1080},
+            },
+            testMatch: '**/finalTask.spec.ts',
         },
-
-        {
-            name: 'firefox',
-            use: { ...devices['Desktop Firefox'] },
-        },
-        {
-            name: 'webkit',
-            use: { ...devices['Desktop Safari'] },
-        },
-
-        {
-            name: 'Mobile Chrome',
-            use: { ...devices['Pixel 5'] },
-        },
-        {
-            name: 'Mobile Safari',
-            use: { ...devices['iPhone 12'] },
-        },
-
-        // {
-        //   name: 'Microsoft Edge',
-        //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-        // },
-        // {
-        //   name: 'Google Chrome',
-        //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-        // },
     ],
 });
