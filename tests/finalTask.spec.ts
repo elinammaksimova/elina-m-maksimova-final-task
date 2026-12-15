@@ -38,6 +38,7 @@ test.describe('A new user can register, add a product to the cart, and complete 
                                                                                                      checkoutPage,
                                                                                                      paymentPage
                                                                                                  }) => {
+        test.fail(true, 'Known defect: the order confirmation page does not display an order ID (it only appears in the URL /payment_done/.).');
         await allureLabels({
             epic: 'Shopping',
             feature: 'Checkout',
@@ -113,6 +114,8 @@ test.describe('Searching for a product keyword filters the product list to match
     test('TC-SHOP-002 — Search: keyword search returns only matching products', async ({
                                                                                            productsPage
                                                                                        }) => {
+        test.fail(true, 'Known defect: searching "dress" also returns "Sleeves Top and Short - Blue & Pink", whose name does not contain "dress".');
+
         await allureLabels({
             epic: 'Shopping',
             feature: 'Product Saerch',
@@ -324,6 +327,8 @@ test.describe('The products API endpoint responds with a 200 response code and a
 
 test.describe('Searching via the API with a valid keyword returns products whose names contain that keyword.', () => {
     test('TC-SHOP-007 — API: POST /api/searchProduct returns matching results', async ({shopApi}) => {
+        test.fail(true, 'Known defect: API search for "top" returns "Little Girls Mr. Panda Shirt" and "Colour Blocked Shirt – Sky Blue", whose names do not contain "top".');
+
         await allureLabels({
             epic: 'API',
             feature: 'Products API',
