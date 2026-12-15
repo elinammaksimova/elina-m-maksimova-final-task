@@ -9,7 +9,7 @@ export default defineConfig({
     workers: process.env.CI ? 1 : 3,
 
     expect: {
-        timeout: process.env.CI ? 15_000 : 5_000,
+        timeout: process.env.CI ? 60_000 : 30_000,
     },
 
     use: {

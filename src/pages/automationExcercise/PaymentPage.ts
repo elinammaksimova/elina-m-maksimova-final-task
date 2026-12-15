@@ -55,6 +55,6 @@ export class PaymentPage extends BasePage {
     };
 
     async expectOrderIDLabel(): Promise<void> {
-        await expect(this.orderIDLabel).toBeVisible();
+        await expect(this.orderIDLabel).toBeVisible({timeout: 5_000});
     };
 }

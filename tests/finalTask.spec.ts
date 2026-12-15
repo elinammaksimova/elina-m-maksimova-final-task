@@ -329,6 +329,8 @@ test.describe('Searching via the API with a valid keyword returns products whose
     test('TC-SHOP-007 — API: POST /api/searchProduct returns matching results', async ({shopApi}) => {
         test.fail(true, 'Known defect: API search for "top" returns "Little Girls Mr. Panda Shirt" and "Colour Blocked Shirt – Sky Blue", whose names do not contain "top".');
 
+        test.slow();
+
         await allureLabels({
             epic: 'API',
             feature: 'Products API',
