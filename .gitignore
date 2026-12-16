@@ -13,3 +13,5 @@ node_modules/
 # Allure output
 allure-results/
 allure-report/
+# playwright-bdd generated tests
+.features-gen/

@@ -1,7 +1,14 @@
 import {defineConfig, devices} from '@playwright/test';
+import {defineBddConfig} from 'playwright-bdd';
+
+// Turns the Gherkin files in features/ into Playwright tests in .features-gen/ (run by `npx bddgen`).
+const testDir = defineBddConfig({
+    features: 'features/**/*.feature',
+    steps: 'src/steps/**/*.ts',
+});
 
 export default defineConfig({
-    testDir: './tests',
+    testDir,
 
     fullyParallel: true,
     forbidOnly: !!process.env.CI,
@@ -37,7 +44,6 @@ export default defineConfig({
                 baseURL: 'https://automationexercise.com',
                 viewport: {width: 1920, height: 1080},
             },
-            testMatch: '**/finalTask.spec.ts',
         },
     ],
 });

@@ -1,6 +1,6 @@
 import {expect, Locator, Page} from "@playwright/test";
 import {BasePage} from "./BasePage";
-import {ShopUser} from "../../utils/newUserDetails";
+import {ShopUser} from "../../utils/shopApiClient";
 
 export class CheckoutPage extends BasePage {
 
