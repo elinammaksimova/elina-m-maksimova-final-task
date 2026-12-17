@@ -32,7 +32,8 @@ npm run allure:open         # opens it
 | `features/*.feature`                    | All 10 test cases as Gherkin scenarios                                                                 |
 | `src/steps/*.steps.ts`                  | Step definitions; each step calls the Page Objects                                                     |
 | `src/steps/fixtures.ts`                 | BDD fixtures: shared scenario data (`ctx`), consent/ad blocking, user cleanup, Allure labels from tags |
-| `.github/workflows/playwright.yml`      | CI pipeline                                                                                            |
+| `.github/workflows/playwright.yml`      | GitHub Actions pipeline                                                                                |
+| `Jenkinsfile`                           | Jenkins pipeline                                                                                       |
 
 ## How the BDD layer works
 
@@ -47,6 +48,34 @@ npm run allure:open         # opens it
   `ctx` is created for every scenario.
 - `{ordinal}` in step text (`first`, `second`, ...) becomes an index: `I add the second product to the cart` →
   `addItemToCart(1)`.
+
+## Jenkins
+
+The `Jenkinsfile` runs the suite in the official `mcr.microsoft.com/playwright` Docker image and publishes the reports
+on the build page.
+
+**What the Jenkins agent needs:** Docker, plus these plugins: Pipeline, Docker Pipeline, JUnit, HTML Publisher, Allure,
+and Timestamper.
+
+**Setup**
+
+1. In *Manage Jenkins → Tools → Allure Commandline*, add an installation (tick *Install automatically*).
+2. Create a *Pipeline* job → *Pipeline script from SCM* → Git, this repository's URL, branch `main`, script path
+   `Jenkinsfile`.
+3. Click *Build with Parameters*. Leave `TAGS` empty to run everything, or enter a tag such as `@TC-SHOP-003` or
+   `@epic:API`.
+
+**What you get:** a test trend graph (from JUnit), an *Allure Report* link, and a *Playwright Report* link with traces
+and videos for failures. If tests fail, the build turns UNSTABLE (yellow) instead of FAILED, and the reports are still
+published.
+
+**Keep the image in sync:** when you upgrade `@playwright/test`, change `PLAYWRIGHT_VERSION` at the top of the
+`Jenkinsfile` to the same version.
+
+**HTML report styling:** Jenkins' default security policy blocks the JavaScript and CSS in published HTML. If the
+Playwright report shows up blank, see
+the [Jenkins guide to Content Security Policy](https://www.jenkins.io/doc/book/security/configuring-content-security-policy/).
+The Allure plugin report is not affected.
 
 ## Known defects
 

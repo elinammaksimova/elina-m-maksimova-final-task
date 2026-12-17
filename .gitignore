@@ -13,5 +13,11 @@ node_modules/
 # Allure output
 allure-results/
 allure-report/
+junit-results/
+.npm/
+
 # playwright-bdd generated tests
 .features-gen/
+
+# Other
+.DS_Store

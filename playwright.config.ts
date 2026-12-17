@@ -34,6 +34,8 @@ export default defineConfig({
         ['list'],
         ['html', {open: 'never'}],
         ['allure-playwright', {resultsDir: 'allure-results'}],
+        // Read by Jenkins (test trend graph and per-test history).
+        ['junit', {outputFile: 'junit-results/results.xml'}],
     ],
 
     projects: [
