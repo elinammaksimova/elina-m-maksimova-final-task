@@ -1,0 +1,22 @@
+# Start:  docker compose up -d --build   (from this jenkins/ folder)
+# Open:   http://localhost:8080
+# Stop:   docker compose down           (your jobs and settings are kept in the jenkins_home volume)
+services:
+  jenkins:
+    build: .
+    container_name: jenkins
+    # root so Jenkins can use the Docker socket. Fine for a local learning setup, not for a shared server.
+    user: root
+    ports:
+      - "8080:8080"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      # Lets the published Playwright HTML report load its scripts and styles (otherwise it shows up blank).
+      # Local use only: this switches off Jenkins' Content Security Policy for published reports.
+      JAVA_OPTS: "-Dhudson.model.DirectoryBrowserSupport.CSP="
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:

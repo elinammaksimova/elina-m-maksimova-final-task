@@ -91,6 +91,10 @@ These scenarios keep their strict assertions and are tagged `@fail`:
 
 ![local_test_allure_report.png](local_test_allure_report.png)
 
+## Jenkins Allure report
+
+![jenkins_allure_report.png](jenkins_allure_report.png)
+
 ## The original finalTaskspec.ts file before cucumber was added:
 
 ```typescript
